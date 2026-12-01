@@ -60,7 +60,7 @@ defmodule SignDict.Mixfile do
       {:absinthe, "~> 1.12"},
       {:waffle, "~> 2.1"},
       {:waffle_ecto, "~> 0.1"},
-      {:bcrypt_elixir, "~> 3.3.2"},
+      {:bcrypt_elixir, "~> 4.0.0"},
       {:bugsnag, "~> 3.0.0"},
       {:plugsnag, "~> 1.7"},
       {:canary, "~> 1.2.0"},
