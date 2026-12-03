@@ -14,7 +14,7 @@
     "i18next": "^27.2.9",
     "jsx-no-react": "^2.0.0",
     "minimist": "^1.2.8",
-    "plyr": "^3.7.2",
+    "plyr": "^3.8.5",
     "sass": "1.108.2",
     "sass-loader": "17.1.1",
     "stimulus": "^3.2.2"
