@@ -56,7 +56,7 @@ defmodule SignDict.Mixfile do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:absinthe_plug, "~> 1.5.9"},
+      {:absinthe_plug, "~> 1.6.0"},
       {:absinthe, "~> 1.12"},
       {:waffle, "~> 2.1"},
       {:waffle_ecto, "~> 0.1"},
