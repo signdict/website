@@ -22,7 +22,7 @@
   "devDependencies": {
     "@babel/core": "8.1.5",
     "@babel/plugin-transform-react-jsx": "8.0.1",
-    "@babel/preset-env": "8.1.4",
+    "@babel/preset-env": "8.1.5",
     "babel-loader": "10.1.1",
     "babel-polyfill": "^6.26.0",
     "prettier": "3.10.2",
