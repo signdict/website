@@ -20,7 +20,7 @@
     "stimulus": "^3.2.2"
   },
   "devDependencies": {
-    "@babel/core": "8.1.4",
+    "@babel/core": "8.1.5",
     "@babel/plugin-transform-react-jsx": "8.0.1",
     "@babel/preset-env": "8.1.4",
     "babel-loader": "10.1.1",
