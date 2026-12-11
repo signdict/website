@@ -25,7 +25,7 @@
     "@babel/preset-env": "8.1.4",
     "babel-loader": "10.1.1",
     "babel-polyfill": "^6.26.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "webpack": "5.113.0",
     "webpack-bugsnag-plugins": "^2.2.3",
     "webpack-cli": "7.3.1"
