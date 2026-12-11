@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@babel/core": "8.1.5",
-    "@babel/plugin-transform-react-jsx": "8.0.1",
+    "@babel/plugin-transform-react-jsx": "8.1.5",
     "@babel/preset-env": "8.1.5",
     "babel-loader": "10.1.1",
     "babel-polyfill": "^6.26.0",
