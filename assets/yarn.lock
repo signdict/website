@@ -62,13 +62,6 @@
     "@types/jsesc" "^3.0.3"
     jsesc "^3.0.2"
 
-"@babel/helper-annotate-as-pure@^8.0.0":
-  version "8.0.0"
-  resolved "https://registry.yarnpkg.com/@babel/helper-annotate-as-pure/-/helper-annotate-as-pure-8.0.0.tgz#e094d0ea95f319cdc399fe25ec82e4b3dddb8461"
-  integrity sha512-NSpMkMsvvZqzThJ0p1B02cbtA2ObEyfBvq950bmNkyxsxvcxwhvvCB036rKhlEnuBBo30bOrk13u3FzlKSoRrw==
-  dependencies:
-    "@babel/types" "^8.0.0"
-
 "@babel/helper-annotate-as-pure@^8.1.5":
   version "8.1.5"
   resolved "https://registry.yarnpkg.com/@babel/helper-annotate-as-pure/-/helper-annotate-as-pure-8.1.5.tgz#d072d2109f40a682b3841bef5f823f8b6fc4e448"
@@ -127,14 +120,6 @@
     "@babel/helper-skip-transparent-expression-wrappers" "^8.1.5"
     "@babel/traverse" "^8.1.5"
     "@babel/types" "^8.1.5"
-
-"@babel/helper-module-imports@^8.0.0":
-  version "8.0.0"
-  resolved "https://registry.yarnpkg.com/@babel/helper-module-imports/-/helper-module-imports-8.0.0.tgz#b6b16c75f80616b545f72e842d8224b981fd41d5"
-  integrity sha512-NZ7mSS93o4ndX4KrbD7W8Sf3QT8Qe24PrnFyUcuOPDzK6faqDFKjY9RG7he7+I7FdiQ4llpnosFqzrXa+Vy3Ew==
-  dependencies:
-    "@babel/traverse" "^8.0.0"
-    "@babel/types" "^8.0.0"
 
 "@babel/helper-module-imports@^8.1.5":
   version "8.1.5"
@@ -282,12 +267,12 @@
   dependencies:
     "@babel/helper-plugin-utils" "^8.1.5"
 
-"@babel/plugin-syntax-jsx@^8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-syntax-jsx/-/plugin-syntax-jsx-8.0.1.tgz#ab457699bd42e3071541fdc2dbade25049f2cc2f"
-  integrity sha512-n0jtCOxEovhU7METqSQjcZO9pX53nu9uNIjMS+hEt+Nt9jA7oOZoBIgbCxhhASmF6T6rPDGge5UAvh6Z4eFz/g==
+"@babel/plugin-syntax-jsx@^8.1.5":
+  version "8.1.5"
+  resolved "https://registry.yarnpkg.com/@babel/plugin-syntax-jsx/-/plugin-syntax-jsx-8.1.5.tgz#4947ff3435a8b29ae3cfd4bd6bf769b1260206f8"
+  integrity sha512-Ed7I/8FXw/nZswGhyoUUQ6rDTkbnEc5WcsTvbnQKPm3gomfUZQSltFK5jORZ9fAgbHkiv9J1KNJA/UI+ZEHyFQ==
   dependencies:
-    "@babel/helper-plugin-utils" "^8.0.1"
+    "@babel/helper-plugin-utils" "^8.1.5"
 
 "@babel/plugin-transform-arrow-functions@^8.1.5":
   version "8.1.5"
@@ -594,16 +579,16 @@
   dependencies:
     "@babel/helper-plugin-utils" "^8.1.5"
 
-"@babel/plugin-transform-react-jsx@8.0.1":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-react-jsx/-/plugin-transform-react-jsx-8.0.1.tgz#0b7192bd35e5ca68d1324cd9347f5990f296177f"
-  integrity sha512-NgkoF7Uq+30TmOPDdNUimT0Nta02uVjqJRFNlVWKrbOCu/CkzfHa4aMnIs0lMpkMmZmWA1e42Va+F04i/pY1zw==
+"@babel/plugin-transform-react-jsx@8.1.5":
+  version "8.1.5"
+  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-react-jsx/-/plugin-transform-react-jsx-8.1.5.tgz#252f10ecb4c7695a0b1b083a91404264e0a3b61c"
+  integrity sha512-q1eCRkMUULmCYAqHz6RpC78U3XbDkyTexNcR/jpM07P775hbEynwuObL7KSjlDSM/Cm/SQTWz7/d3nVAtBy5fQ==
   dependencies:
-    "@babel/helper-annotate-as-pure" "^8.0.0"
-    "@babel/helper-module-imports" "^8.0.0"
-    "@babel/helper-plugin-utils" "^8.0.1"
-    "@babel/plugin-syntax-jsx" "^8.0.1"
-    "@babel/types" "^8.0.0"
+    "@babel/helper-annotate-as-pure" "^8.1.5"
+    "@babel/helper-module-imports" "^8.1.5"
+    "@babel/helper-plugin-utils" "^8.1.5"
+    "@babel/plugin-syntax-jsx" "^8.1.5"
+    "@babel/types" "^8.1.5"
 
 "@babel/plugin-transform-regenerator@^8.1.5":
   version "8.1.7"
@@ -783,7 +768,7 @@
     "@babel/parser" "^8.1.5"
     "@babel/types" "^8.1.5"
 
-"@babel/traverse@^8.0.0", "@babel/traverse@^8.1.5":
+"@babel/traverse@^8.1.5":
   version "8.1.5"
   resolved "https://registry.yarnpkg.com/@babel/traverse/-/traverse-8.1.5.tgz#f99b966888649ac744501bad59dc2fc7bb24044e"
   integrity sha512-isbSapmIVe8ZgZqPLJ5HDBJyMMDm50GaWDbrk1Lq/TC/76Ua+1dFC2dsRFLM1R0PCBWLsynZyzHuWO30Ps+4Kg==
@@ -809,15 +794,7 @@
     "@babel/types" "^8.1.6"
     obug "^3.0.0"
 
-"@babel/types@^8.0.0", "@babel/types@^8.1.5":
-  version "8.1.5"
-  resolved "https://registry.yarnpkg.com/@babel/types/-/types-8.1.5.tgz#bff20590c5dfa0d9b848af7bb06c1658a597b243"
-  integrity sha512-mhkINmhKZEvtLntIA9t/ZT1x+1ESsywcPqoJz8gYfJLyn7R4MPiJrXTWb0u6dC0l3ztVmZTUirvs6GpIRq1StQ==
-  dependencies:
-    "@babel/helper-string-parser" "^8.1.5"
-    "@babel/helper-validator-identifier" "^8.1.5"
-
-"@babel/types@^8.1.6":
+"@babel/types@^8.0.0", "@babel/types@^8.1.5", "@babel/types@^8.1.6":
   version "8.1.6"
   resolved "https://registry.yarnpkg.com/@babel/types/-/types-8.1.6.tgz#280fc9b5217ae7e84a6accc666832c2f284944e6"
   integrity sha512-lEAb30uuZWs3Ws32qKeh6nWBFz5j9z+Ek8U64bNGkK1VDfd262tjPEFd6c11N9nHFvFGEnAEDTgYcM5VV+AQdA==
