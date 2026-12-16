@@ -2,15 +2,8 @@ defmodule SignDict.Worker.PrepareVideo do
   alias SignDict.Repo
   alias SignDict.Video
 
-  @queue Application.compile_env(:sign_dict, :queue)[:library]
-  @environment Application.compile_env(:sign_dict, :environment)
-
   def perform(video_id, system \\ System) do
     convert_to_mp4(video_id, system)
-
-    if @environment != :dev do
-      @queue.enqueue(Exq, "transcoder", SignDict.Worker.TranscodeVideo, [video_id])
-    end
   rescue
     exception ->
       Bugsnag.report(exception, metadata: %{video_id: video_id})

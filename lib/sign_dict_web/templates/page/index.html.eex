@@ -61,31 +61,4 @@
   </div>
 </div>
 
-<div class="so-landing--action">
-  <div class="o-container o-container--medium">
-
-    <div class="o-grid o-grid--wrap">
-      <div class="o-grid__cell o-grid__cell--width-40@medium o-grid__cell--width-100">
-        <img src='/images/hands.svg' class="so-landing--action--image" alt="<%= gettext("Two hands waving") %>"/>
-      </div>
-      <div class="o-grid__cell">
-        <div class="so-landing--action--text">
-          <p class="so-landing--action--text--beforeheadline">
-            <%= gettext("Curious?") %>
-          </p>
-          <h1 class="so-landing--action--text--headline">
-            <%= gettext("Want to learn more about sign language?") %>
-          </h1>
-          <p>
-            <%= {:safe, gettext("We offer a nice introduction to sign language in german.")} %>
-          </p>
-          <p class="so-landing--action--text-button">
-            <a class="sc-button" href="http://docs.signdict.org"><%= gettext("Open the german documentation") %>&nbsp;&#8250;</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <%= render SignDictWeb.SharedView, "footer.html", conn: @conn %>

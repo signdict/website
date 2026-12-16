@@ -72,10 +72,6 @@ if config_env() == :prod do
     use_logger: true,
     api_key: System.get_env("BUGSNAG_API_KEY")
 
-  config :sign_dict, :jw_player,
-    api_key: System.get_env("JW_PLAYER_API_KEY"),
-    api_secret: System.get_env("JW_PLAYER_API_SECRET")
-
   config :sign_dict, :wps_importer,
     url: System.get_env("WPS_IMPORT_ROOM"),
     domain: System.get_env("WPS_IMPORT_DOMAIN")

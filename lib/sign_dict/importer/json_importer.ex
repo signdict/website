@@ -9,7 +9,7 @@ defmodule SignDict.Importer.JsonImporter do
   alias SignDict.User
   alias SignDict.Video
 
-  def import_json(json_file, exq \\ Exq) do
+  def import_json(json_file) do
     json = json_file |> read_file |> decode_json
     user = find_or_create_user_for(json)
     domain = find_or_create_domain_for("signdict.org")
@@ -17,22 +17,18 @@ defmodule SignDict.Importer.JsonImporter do
     video_filename = Path.dirname(json_file) <> "/" <> Path.basename(json["filename"])
     filename = VideoImporter.store_file(video_filename, Path.basename(json["filename"]))
 
-    video =
-      Repo.insert!(%Video{
-        copyright: "#{json["author"]} - #{json["source"]}",
-        license: json["license"],
-        original_href: json["word_link"],
-        metadata: %{
-          source_json: json,
-          source_mp4: filename
-        },
-        user: user,
-        entry: entry,
-        state: "uploaded"
-      })
-
-    exq.enqueue(Exq, "transcoder", SignDict.Worker.TranscodeVideo, [video.id])
-    video
+    Repo.insert!(%Video{
+      copyright: "#{json["author"]} - #{json["source"]}",
+      license: json["license"],
+      original_href: json["word_link"],
+      metadata: %{
+        source_json: json,
+        source_mp4: filename
+      },
+      user: user,
+      entry: entry,
+      state: "uploaded"
+    })
   end
 
   defp read_file(file) do

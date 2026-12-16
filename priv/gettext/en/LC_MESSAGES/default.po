@@ -539,14 +539,9 @@ msgstr ""
 msgid "Contact"
 msgstr ""
 
-#: lib/sign_dict_web/templates/page/index.html.eex:74
-#, elixir-autogen
-msgid "Curious?"
-msgstr ""
-
 #: lib/sign_dict_web/controllers/page_controller.ex:12
 #: lib/sign_dict_web/templates/page/imprint.html.eex:3
-#: lib/sign_dict_web/templates/shared/footer.html.eex:30
+#: lib/sign_dict_web/templates/shared/footer.html.eex:29
 #, elixir-autogen
 msgid "Imprint"
 msgstr ""
@@ -593,7 +588,7 @@ msgstr "SignDict believes that communication is the key to an open society. To i
 msgid "SignDict is a sign language dictionary where everyone can participate"
 msgstr ""
 
-#: lib/sign_dict_web/templates/shared/footer.html.eex:44
+#: lib/sign_dict_web/templates/shared/footer.html.eex:42
 #, elixir-autogen
 msgid "SignDict on Github"
 msgstr ""
@@ -620,22 +615,12 @@ msgstr ""
 msgid "A hand with a speech bubble"
 msgstr ""
 
-#: lib/sign_dict_web/templates/shared/footer.html.eex:29
-#, elixir-autogen
-msgid "Blog"
-msgstr ""
-
 #: lib/sign_dict_web/templates/embed/show.html.eex:2
 #: lib/sign_dict_web/templates/page/index.html.eex:8
 #: lib/sign_dict_web/templates/page/welcome.html.eex:5
 #: lib/sign_dict_web/templates/shared/navigation.html.eex:5
 #, elixir-autogen
 msgid "SignDict Logo"
-msgstr ""
-
-#: lib/sign_dict_web/templates/page/index.html.eex:69
-#, elixir-autogen
-msgid "Two hands waving"
 msgstr ""
 
 #: lib/sign_dict_web/templates/session/new.html.eex:17
@@ -913,12 +898,12 @@ msgstr "This project is completly non commercial and everything is\ndeveloped us
 msgid "supporter_prototype"
 msgstr "The Prototype Fund selected this project for their first round. Thanks for the trust in me. Also a big thank you to the Federal Ministry of Education and Research in Germany for this chance. Without it this project would not have been possible."
 
-#: lib/sign_dict_web/templates/page/supporter.html.eex:45
+#: lib/sign_dict_web/templates/page/supporter.html.eex:44
 #, elixir-autogen
 msgid "All contributors."
 msgstr ""
 
-#: lib/sign_dict_web/templates/page/supporter.html.eex:44
+#: lib/sign_dict_web/templates/page/supporter.html.eex:43
 #, elixir-autogen
 msgid "All libraries we are using to develop SignDict"
 msgstr ""
@@ -941,7 +926,7 @@ msgstr "This service runs on servers operated by RRBone. Thank you for providing
 msgid "supporter_zweitag"
 msgstr "Zweitag provided this awesome design and guided me in the process of implementing it."
 
-#: lib/sign_dict_web/templates/page/supporter.html.eex:46
+#: lib/sign_dict_web/templates/page/supporter.html.eex:45
 #, elixir-autogen
 msgid "and YOU for reading this <3"
 msgstr ""
@@ -1000,7 +985,7 @@ msgstr ""
 #: lib/sign_dict_web/controllers/page_controller.ex:33
 #: lib/sign_dict_web/templates/page/privacy_de.html.eex:3
 #: lib/sign_dict_web/templates/page/privacy_en.html.eex:3
-#: lib/sign_dict_web/templates/shared/footer.html.eex:31
+#: lib/sign_dict_web/templates/shared/footer.html.eex:30
 #, elixir-autogen
 msgid "Privacy"
 msgstr ""
@@ -1084,7 +1069,7 @@ msgid "Missing an entry? Do you know how to sign it? Then please add it with the
 msgstr ""
 
 #: lib/sign_dict_web/controllers/entry_controller.ex:27
-#: lib/sign_dict_web/templates/shared/footer.html.eex:37
+#: lib/sign_dict_web/templates/shared/footer.html.eex:36
 #, elixir-autogen
 msgid "All entries"
 msgstr ""
@@ -1291,26 +1276,6 @@ msgstr ""
 msgid "List entry moved up."
 msgstr ""
 
-#: lib/sign_dict_web/templates/page/index.html.eex:83
-#, elixir-format, elixir-autogen
-msgid "Open the german documentation"
-msgstr ""
-
-#: lib/sign_dict_web/templates/page/index.html.eex:77
-#, elixir-format, elixir-autogen
-msgid "Want to learn more about sign language?"
-msgstr ""
-
-#: lib/sign_dict_web/templates/page/index.html.eex:80
-#, elixir-format, elixir-autogen
-msgid "We offer a nice introduction to sign language in german."
-msgstr "For example about <a href='http://docs.signdict.org/dgs/4_fingeralphabet/'>fingerspelling</a>, <a href='http://docs.signdict.org/babysign/1_einleitung/'>baby sign</a> or the german sign language? You will find all of that and more in our german <a href='http://docs.signdict.org'>documentation project</a>."
-
-#: lib/sign_dict_web/templates/shared/footer.html.eex:39
-#, elixir-format, elixir-autogen
-msgid "Documentation"
-msgstr ""
-
 #: lib/sign_dict_web/auth/guardian_error_handler.ex:31
 #, elixir-format, elixir-autogen
 msgid "Already authenticated"
@@ -1346,7 +1311,7 @@ msgstr ""
 msgid "Logo Wishlephant"
 msgstr ""
 
-#: lib/sign_dict_web/templates/shared/footer.html.eex:38
+#: lib/sign_dict_web/templates/shared/footer.html.eex:37
 #, elixir-format, elixir-autogen
 msgid "New videos"
 msgstr ""

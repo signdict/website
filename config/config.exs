@@ -81,16 +81,12 @@ config :exq,
   url: "redis://127.0.0.1:6379",
   scheduler_enable: true,
   queues: [
-    # the transcoder queue is rate limited by jw_player => only 1 worker
+    # the transcoder queue runs ffmpeg => only 1 worker
     {"transcoder", 1},
     {"default", 3},
     {"sign_writings", 1}
   ],
   json_library: Jason
-
-config :sign_dict, :jw_player,
-  api_key: "API_KEY",
-  api_secret: "API_SECRET"
 
 config :sign_dict, :wps_importer, url: "http://localhost:8345/pi_json", domain: "test.local"
 

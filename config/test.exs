@@ -40,7 +40,3 @@ config :sign_dict, SignDictWeb.Gettext, default_locale: "en"
 config :sign_dict, :upload_path, "./test/uploads"
 
 config :sign_dict, :queue, library: SignDict.MockExq
-
-config :sign_dict, :jw_player,
-  api_key: "API_KEY",
-  api_secret: "API_SECRET"

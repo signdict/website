@@ -60,12 +60,6 @@ defmodule SignDict.Worker.PrepareVideoTest do
       assert Repo.get(Video, video.id).metadata["source_mp4"] == "folder/file.mp4"
     end
 
-    test "it adds a transcoder job to the queue", %{video: video} do
-      PrepareVideo.perform(video.id, SystemMock)
-      video_id = video.id
-      assert_received {:mock_exq, "transcoder", SignDict.Worker.TranscodeVideo, [^video_id]}
-    end
-
     test "it also works when giving integers and not floats as string" do
       video =
         insert(

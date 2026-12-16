@@ -7,8 +7,7 @@ defmodule Mix.Tasks.Importer do
   @moduledoc ~S"""
   This will import the json files and the video specified
   in those files into the database. It also will move the
-  files to the upload directory so that the transcoder can
-  find them.
+  files to the upload directory.
   """
   def run([]) do
     IO.puts("Please specify the path with the json files")
