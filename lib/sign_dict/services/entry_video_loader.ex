@@ -48,30 +48,29 @@ defmodule SignDict.Services.EntryVideoLoader do
     end)
   end
 
-  defp do_load_video(%{video_id: video_id, videos: [_ | _]}) do
-    Video
-    |> Repo.get(video_id)
-    |> Repo.preload(:user)
-    |> Video.with_vote_count()
+  # Only published videos of the entry may be shown. Any other video
+  # (not yet published, rejected, deleted or from another entry) is
+  # treated as if it does not exist.
+  defp do_load_video(%{video_id: video_id, videos: videos}) do
+    find_video(videos, video_id)
   end
 
-  defp do_load_video(_args) do
-    nil
-  end
-
-  defp do_load_voted_video(params = %{voted: %{id: video_id}, videos: [_ | _]})
+  defp do_load_voted_video(%{voted: %{id: video_id}, videos: videos = [_ | _]})
        when not is_nil(video_id) do
-    Video.with_vote_count(params.voted)
+    find_video(videos, video_id) || List.first(videos)
   end
 
   defp do_load_voted_video(%{videos: videos = [_ | _]}) do
-    videos
-    |> List.first()
-    |> Video.with_vote_count()
+    List.first(videos)
   end
 
   defp do_load_voted_video(_args) do
     nil
+  end
+
+  defp find_video(videos, video_id) do
+    video_id = to_string(video_id)
+    Enum.find(videos, fn video -> Integer.to_string(video.id) == video_id end)
   end
 
   def do_load_entry_and_videos(entry_id, domain, current_user) do

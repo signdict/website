@@ -62,6 +62,18 @@ defmodule SignDict.EmbedControllerTest do
       assert redirected_to(conn) == Helpers.embed_path(conn, :show, entry)
     end
 
+    test "redirects to the embed page if the linked video is not published", %{
+      conn: conn,
+      entry: entry
+    } do
+      video =
+        insert(:video, %{state: "prepared", entry: entry, video_url: nil, thumbnail_url: nil})
+
+      conn = get(conn, SignDictWeb.Router.Helpers.embed_video_path(conn, :show, entry, video))
+
+      assert redirected_to(conn) == Helpers.embed_path(conn, :show, entry)
+    end
+
     test "shows the voted video if the user voted one", %{conn: conn, entry: entry, user_3: user} do
       conn =
         conn

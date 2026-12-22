@@ -96,6 +96,46 @@ defmodule SignDict.Services.EntryVideoLoaderTest do
     assert result.videos == [video_1, video_2]
   end
 
+  test "it returns nil for the video if it is not published", %{
+    entry: entry,
+    video_1: video_1,
+    video_2: video_2
+  } do
+    video = insert(:video, %{state: "prepared", entry: entry, video_url: nil, thumbnail_url: nil})
+
+    conn = %{assigns: %{current_user: nil}, host: "signdict.org"}
+    result = EntryVideoLoader.load_videos_for_entry(conn, id: entry.id, video_id: video.id)
+    assert result.video == nil
+    assert result.videos == [video_1, video_2]
+  end
+
+  test "it returns nil for the video if it belongs to another entry", %{
+    entry: entry,
+    video_1: video_1,
+    video_2: video_2
+  } do
+    video = insert(:video_with_entry)
+
+    conn = %{assigns: %{current_user: nil}, host: "signdict.org"}
+    result = EntryVideoLoader.load_videos_for_entry(conn, id: entry.id, video_id: video.id)
+    assert result.video == nil
+    assert result.videos == [video_1, video_2]
+  end
+
+  test "it returns the highest voted video if the voted video is no longer published", %{
+    entry: entry,
+    video_1: video_1,
+    video_2: video_2,
+    user_3: user
+  } do
+    video_2 |> Ecto.Changeset.change(state: "rejected") |> Repo.update!()
+
+    conn = %{assigns: %{current_user: user}, host: "signdict.org"}
+    result = EntryVideoLoader.load_videos_for_entry(conn, id: entry.id)
+    assert result.video == video_1
+    assert result.videos == [video_1]
+  end
+
   test "it returns nil if the entry has the wrong domain", %{} do
     domain = insert(:domain, domain: "example.com")
     entry = insert(:entry, domains: [domain])

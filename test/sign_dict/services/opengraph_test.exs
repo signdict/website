@@ -79,6 +79,16 @@ defmodule SignDict.Services.OpenGraphTest do
            }
   end
 
+  test "it omits the image tags for videos without a thumbnail" do
+    video = insert(:video_with_entry, thumbnail_url: nil)
+    result = SignDict.Services.OpenGraph.to_metadata(video.entry, video)
+
+    refute Map.has_key?(result, "og:image")
+    refute Map.has_key?(result, "og:image:secure_url")
+    refute Map.has_key?(result, "twitter:image")
+    assert result["og:video:url"] == "http://example.com/video.mp4"
+  end
+
   test "it generates metadata for lists" do
     list = insert(:list)
 

@@ -34,6 +34,8 @@ defimpl SignDict.Services.OpenGraph, for: SignDict.Entry do
   use Gettext, backend: SignDictWeb.Gettext
 
   def to_metadata(entry, video) do
+    # Missing values (e.g. a video without a thumbnail) are dropped,
+    # so the defaults from SignDict.OpengraphTags are used instead.
     %{
       "og:description" => description(entry, video),
       "og:image" => video.thumbnail_url,
@@ -55,6 +57,7 @@ defimpl SignDict.Services.OpenGraph, for: SignDict.Entry do
       "twitter:player:width" => 480,
       "twitter:player:height" => 350
     }
+    |> Map.reject(fn {_key, value} -> is_nil(value) end)
   end
 
   defp description(entry, video) do
@@ -86,6 +89,8 @@ defimpl SignDict.Services.OpenGraph, for: SignDict.Entry do
       gettext("by %{copyright}", copyright: video.user.name)
     end
   end
+
+  defp secure_url(nil), do: nil
 
   defp secure_url(url) do
     String.replace(url, "http://", "https://")

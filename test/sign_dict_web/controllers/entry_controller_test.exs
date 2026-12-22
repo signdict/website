@@ -77,6 +77,27 @@ defmodule SignDictWeb.EntryControllerTest do
       assert redirected_to(conn) == Helpers.entry_path(conn, :show, entry)
     end
 
+    test "redirects to the entry page if the linked video is not published", %{
+      conn: conn,
+      entry: entry
+    } do
+      video =
+        insert(:video, %{state: "prepared", entry: entry, video_url: nil, thumbnail_url: nil})
+
+      conn = get(conn, Helpers.entry_video_path(conn, :show, entry, video))
+      assert redirected_to(conn) == Helpers.entry_path(conn, :show, entry)
+    end
+
+    test "redirects to the entry page if the linked video belongs to another entry", %{
+      conn: conn,
+      entry: entry
+    } do
+      video = insert(:video_with_entry)
+
+      conn = get(conn, Helpers.entry_video_path(conn, :show, entry, video))
+      assert redirected_to(conn) == Helpers.entry_path(conn, :show, entry)
+    end
+
     test "shows the highest voted video if no video is given", %{conn: conn, entry: entry} do
       conn = get(conn, Helpers.entry_path(conn, :show, entry))
       assert html_response(conn, 200) =~ entry.description
