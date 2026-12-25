@@ -16,7 +16,7 @@
     "minimist": "^1.2.8",
     "plyr": "^3.8.5",
     "sass": "2.1.0",
-    "sass-loader": "17.1.1",
+    "sass-loader": "17.2.0",
     "stimulus": "^3.2.2"
   },
   "devDependencies": {
