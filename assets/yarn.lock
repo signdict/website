@@ -1301,10 +1301,10 @@ has-flag@^4.0.0:
   resolved "https://registry.yarnpkg.com/has-flag/-/has-flag-4.0.0.tgz#944771fd9c81c81265c4d6941860da06bb59479b"
   integrity sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==
 
-i18next@^27.2.13:
-  version "27.2.13"
-  resolved "https://registry.yarnpkg.com/i18next/-/i18next-27.2.13.tgz#35ce3d262e1b20fede2e3e62da312dd7912102e4"
-  integrity sha512-0B1hvWlkZiKAv42gbpafbzV/q6UIUv4p4ZuQgUOjNa66DvZRVzizA47gXTzA+dgJaUDAnX0YF2oUpC1P0QwSgw==
+i18next@^27.2.15:
+  version "27.2.15"
+  resolved "https://registry.yarnpkg.com/i18next/-/i18next-27.2.15.tgz#47469e60ccbef9a06c9b756343eb392cf1cc521e"
+  integrity sha512-DugSlmNSb3gaEa7Hm+DZgAJGx8D6U35fadkAbVHTwxL6JGOPX3yS7QfkAFwxzThl2xOoVk1CSRdaLazQ7wm+Ww==
 
 immutable@^5.1.5:
   version "5.2.1"
