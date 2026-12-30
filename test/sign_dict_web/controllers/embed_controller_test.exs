@@ -31,6 +31,11 @@ defmodule SignDict.EmbedControllerTest do
       assert html_response(conn, 200) =~ "Sorry, no sign was found"
     end
 
+    test "it shows an error if the id is too big for the database", %{conn: conn} do
+      conn = get(conn, Helpers.embed_path(conn, :show, "99999999999999999999"))
+      assert html_response(conn, 200) =~ "Sorry, no sign was found"
+    end
+
     test "it shows an error if the entry does not have any videos and no video id is given", %{
       conn: conn
     } do

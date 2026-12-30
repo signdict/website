@@ -34,6 +34,19 @@ defmodule SignDictWeb.EntryControllerTest do
       assert redirected_to(conn) == Helpers.search_path(conn, :index, q: "nach hause")
     end
 
+    test "it redirects if the id is too big for the database", %{conn: conn} do
+      for path <- [
+            Helpers.entry_path(conn, :show, "99999999999999999999"),
+            Helpers.entry_video_path(conn, :show, "99999999999999999999", 1)
+          ] do
+        conn = get(conn, path)
+        assert redirected_to(conn) == "/"
+
+        assert Phoenix.Flash.get(conn.assigns.flash, :info) ==
+                 "Sorry, I could not find an entry for this."
+      end
+    end
+
     test "it redirect to the search if no number is in the id", %{conn: conn} do
       conn = get(conn, Helpers.entry_path(conn, :show, "nach-hause"))
       assert redirected_to(conn) == Helpers.search_path(conn, :index, q: "nach hause")

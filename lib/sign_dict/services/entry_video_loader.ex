@@ -2,6 +2,7 @@ defmodule SignDict.Services.EntryVideoLoader do
   import Ecto.Query
 
   alias SignDict.Entry
+  alias SignDict.Permalink
   alias SignDict.Repo
   alias SignDict.Video
 
@@ -74,16 +75,29 @@ defmodule SignDict.Services.EntryVideoLoader do
   end
 
   def do_load_entry_and_videos(entry_id, domain, current_user) do
-    query =
-      from(entry in Entry,
-        join: domain in assoc(entry, :domains),
-        where: domain.domain == ^domain
-      )
-
-    query
-    |> Entry.with_language()
-    |> Repo.get(entry_id)
+    entry_id
+    |> load_entry(domain)
     |> do_fetch_videos_for_entry(current_user)
+  end
+
+  # An id that can't be cast can't belong to an entry, so it is
+  # handled like any other entry that does not exist.
+  defp load_entry(entry_id, domain) do
+    case Permalink.cast(entry_id) do
+      {:ok, id} ->
+        query =
+          from(entry in Entry,
+            join: domain in assoc(entry, :domains),
+            where: domain.domain == ^domain
+          )
+
+        query
+        |> Entry.with_language()
+        |> Repo.get(id)
+
+      :error ->
+        nil
+    end
   end
 
   defp do_fetch_videos_for_entry(entry, _current_user) when is_nil(entry) do

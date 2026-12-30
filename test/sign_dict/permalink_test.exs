@@ -14,6 +14,16 @@ defmodule SignDict.PermalinkTest do
       assert SignDict.Permalink.cast("hello") == :error
     end
 
+    test "accepts the biggest id that fits into the id column" do
+      assert SignDict.Permalink.cast("2147483647-hello") == {:ok, 2_147_483_647}
+      assert SignDict.Permalink.cast(2_147_483_647) == {:ok, 2_147_483_647}
+    end
+
+    test "fails if the id is too big for the id column" do
+      assert SignDict.Permalink.cast("2147483648-hello") == :error
+      assert SignDict.Permalink.cast(2_147_483_648) == :error
+    end
+
     test "fails if not binary or integer" do
       assert SignDict.Permalink.cast(%{}) == :error
     end

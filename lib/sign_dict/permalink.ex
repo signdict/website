@@ -1,16 +1,20 @@
 defmodule SignDict.Permalink do
   @behaviour Ecto.Type
 
+  # The id columns in production are 4 byte integers. Postgrex raises an
+  # error for anything bigger, so those ids are rejected while casting.
+  @max_id 2_147_483_647
+
   def type, do: :id
 
   def cast(binary) when is_binary(binary) do
     case Integer.parse(binary) do
-      {int, _} when int > 0 -> {:ok, int}
+      {int, _} when int > 0 and int <= @max_id -> {:ok, int}
       _ -> :error
     end
   end
 
-  def cast(integer) when is_integer(integer) do
+  def cast(integer) when is_integer(integer) and integer <= @max_id do
     {:ok, integer}
   end
 
