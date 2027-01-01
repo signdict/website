@@ -28,7 +28,7 @@
     "prettier": "3.10.3",
     "webpack": "5.114.3",
     "webpack-bugsnag-plugins": "^2.2.3",
-    "webpack-cli": "7.3.3"
+    "webpack-cli": "8.0.0"
   },
   "browserslist": [
     "last 3 versions"
